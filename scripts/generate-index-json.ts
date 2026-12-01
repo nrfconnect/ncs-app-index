@@ -19,6 +19,7 @@ import type {
 import { ParsedOrgFile, readOrgIndexFiles, resolveDefaultBranch } from './orgFiles';
 import { githubReleaseRepoForAppName } from './githubReleaseRepos';
 import { createOctokitGithubClient, fetchGithubReleasesWithSdk } from './githubReleases';
+import { sortAppReleases } from './sortAppReleases';
 
 const nordicOrgs: string[] = ['nrfconnect', 'nordic', 'nordicplayground', 'hello-nrfcloud'];
 const partnerOrgs: string[] = ['golioth', 'blecon'];
@@ -119,21 +120,13 @@ async function fetchRepoData(
     app: OrgIndex['apps'][number],
 ): Promise<Application> {
     try {
-        if (orgId === 'nrfconnect') {
+        const repoConfig = orgId === 'nrfconnect' ? githubReleaseRepoForAppName(app.name) : undefined;
+        if (repoConfig) {
             await fetchGithubReleasesForNrfconnectApp(app);
         }
-        
+
         try {
-            app.releases = app.releases.sort((a, b) => {
-                const [updatedA, updatedB] = [
-                    new Date(a.date),
-                    new Date(b.date)
-                ];
-                if (updatedA === updatedB) {
-                    return a.name.localeCompare(b.name);
-                }
-                return updatedA > updatedB ? -1 : 1;
-            });
+            app.releases = sortAppReleases(app.releases, repoConfig?.releaseSortBy ?? 'date');
         } catch {
             console.log(`failed to parse ${app.name}`)
         }

@@ -3,6 +3,9 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+/** How releases are ordered in the app index (newest / highest first). */
+export type GithubReleaseSortBy = 'date' | 'version';
+
 export type GithubReleaseRepoConfig = {
     owner: string;
     repo: string;
@@ -14,6 +17,12 @@ export type GithubReleaseRepoConfig = {
     minReleaseTag?: string;
     /** When set, only GitHub releases whose tag matches are loaded; other tags are ignored. */
     tagPattern?: RegExp;
+    /**
+     * Criterion for ordering releases in the index (newest first). Defaults to `date`.
+     * Use `version` to order by version tag so e.g. `v2.0.0`
+     * stays above a newer-dated bugfix release such as `v1.4.1`.
+     */
+    releaseSortBy?: GithubReleaseSortBy;
 };
 
 /** nrfconnect add-ons whose GitHub releases are auto-populated by generate-index-json. */
@@ -40,21 +49,25 @@ export const githubReleaseRepos: Record<string, GithubReleaseRepoConfig> = {
         owner: 'nrfconnect',
         repo: 'ncs-matter',
         label: 'Matter',
+        releaseSortBy: 'version',
     },
     'ncs-knx-iot': {
         owner: 'nrfconnect',
         repo: 'ncs-knx-iot',
         label: 'KNX IoT',
+        releaseSortBy: 'version',
     },
     'ncs-zigbee': {
         owner: 'nrfconnect',
         repo: 'ncs-zigbee',
         label: 'Zigbee R23',
+        releaseSortBy: 'version',
     },
     'ncs-matter-edge-ai': {
         owner: 'nrfconnect',
         repo: 'ncs-matter-edge-ai',
         label: 'Matter Edge AI',
+        releaseSortBy: 'version',
     },
     'sdk-sidewalk': {
         owner: 'nrfconnect',
@@ -67,12 +80,14 @@ export const githubReleaseRepos: Record<string, GithubReleaseRepoConfig> = {
         owner: 'nrfconnect',
         repo: 'ncs-matter-zigbee',
         label: 'Matter and Zigbee',
+        releaseSortBy: 'version',
     },
     'ncs-door-lock-and-access-control': {
         owner: 'nrfconnect',
         repo: 'ncs-door-lock-and-access-control',
         label: 'Door Lock and Access Control',
         minReleaseTag: 'v1.0.0',
+        releaseSortBy: 'version',
     },
 };
 
