@@ -247,6 +247,12 @@
       "docsUrl": "https://docs.nordicsemi.com/bundle/addon-edge-ai_latest/page/index.html",
       "releases": [
         {
+          "tag": "v3.1.0",
+          "name": "nRF Edge AI Add-on v3.1.0",
+          "date": "2026-12-22T00:00:00Z",
+          "sdk": "v3.4.3"
+        },
+        {
           "tag": "v3.0.0",
           "name": "nRF Edge AI Add-on v3.0.0",
           "date": "2026-10-14T00:00:00Z",
@@ -283,7 +289,7 @@
           "sdk": "v3.2.0"
         }
       ],
-      "defaultBranch": "v3.0.0"
+      "defaultBranch": "v3.1.0"
     },
     {
       "name": "ncs-serial-modem",
